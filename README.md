@@ -58,6 +58,29 @@ account gets — none of this. So the kit is **never** installed in:
 
 `/film-check` walks through it before every shoot.
 
+## Finish hook
+
+`hooks/verify_on_stop.py` is a Claude Code Stop hook: Claude can't end its turn
+while a repo's checks fail. It isn't installed globally, because each repo has
+its own checks. A repo opts in with three committed files, so cloud sessions
+get them too:
+
+- `.claude/hooks/verify_on_stop.py`: a copy of this file.
+- `.claude/verify.json`: the checks (format in the script's docstring).
+- A `Stop` entry in `.claude/settings.json` that runs the script with the
+  repo's `.venv` Python. Copy it from kratos.
+
+A check runs only when files under its `paths` changed since it last passed.
+The same failure blocks at most twice, then the stop goes through with a
+warning. Checks whose tools aren't installed are skipped with a note.
+
+On as of 2026-12-02:
+- kratos: dashboard type check and lint, plus a `tools/` compile.
+- stockbot: pytest.
+- video_editor: compile and import every module.
+
+When this file changes, copy it into those repos.
+
 ## Changing the kit
 
 Edit, commit, push (from any session). Machines pick it up on the next

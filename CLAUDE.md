@@ -26,6 +26,17 @@ technical choices in plain language.
   push, report the SHA (`/land`). Hold and ask first for anything
   irreversible or outward-facing (deletes, money, new workflows, publishing),
   or when a project's `CLAUDE.md` says otherwise. Never force-push `main`.
+- **Check the real output before saying "done".** Before saying something
+  works, check what it actually produced:
+  - code changes: run the tests;
+  - pages: open them in a browser;
+  - videos: render and look at the frames;
+  - files and API calls: read back what was written or returned.
+
+  Say in one line what you checked. If something couldn't be checked, say
+  that instead of implying it works. In repos with a finish hook
+  (`.claude/verify.json`), Claude can't end a turn while the checks fail.
+  Fix the failure, or tell Kurt plainly what's still broken.
 - **Secrets never go in a commit or in chat.** Keys live in `.env`
   (gitignored), GitHub repo secrets, the cloud environment, or the host.
   Keep `.env.example` listing every name.
