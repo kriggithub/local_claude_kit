@@ -47,12 +47,29 @@ technical choices in plain language.
   holds a project's money-moving keys. Where things live:
   `kratos/docs/system-map.md`.
 
-## Ponytail — always on
+## Build kit — on by default
 
-At the start of every session, before the first reply, invoke the `ponytail`
-skill (level: full) and follow it for the whole session. Kurt can switch level
-(`/ponytail lite|ultra`) or turn it off ("stop ponytail" / "normal mode") for
-that session only; the next session starts on full again.
+Tools Kurt has adopted are pinned in `third-party/` (sources and why in
+`third-party/SOURCES.md`). Using them is a hard rule, not a suggestion:
+
+- **Every session:** before the first reply, invoke `ponytail` (level: full)
+  and follow it all session. Kurt can switch level (`/ponytail lite|ultra`)
+  or turn it off ("stop ponytail" / "normal mode") for that session only; the
+  next session starts on full again.
+- **Before building** a new project, feature or multi-file change: `spec-plan`.
+  Design choices that hang on each other: `grilling`.
+- **Any UI change:** `web-design-guidelines` as the review pass, plus
+  `emil-design-eng` for interactive components or motion. Before calling a
+  page, dashboard screen or video frame done: `slop-test`.
+- **Prose published under Kurt's name** (descriptions, READMEs,
+  applications): read `~/.claude/skills/unslop/SKILL.md` and apply its rules
+  (it's pinned as type-only `/unslop`, so Claude can't invoke it). Where it
+  clashes with Kurt's own voice (Kratos `state/topics/writing.md`, when
+  available), his voice wins.
+- **Delegating** that kind of work: tell the subagent which of these to load.
+- **Adopting a new tool** (from a reel or anywhere): vet and pin it per
+  `third-party/README.md`, then add its trigger here. Adopted means on by
+  default.
 
 ## New things
 

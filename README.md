@@ -11,7 +11,7 @@ installed the same way on every machine and every *work* cloud environment.
 | `skills/templatize` | clean public template copy of a repo (for the "copy me" videos) |
 | `skills/bot-report` | the standard daily report every bot sends to Kratos |
 | `skills/film-check` | pre-recording checklist: clean room + privacy + footage review |
-| `third-party/` | pinned, read-first copies of other people's skills (rules inside) |
+| `third-party/` | pinned, read-first copies of other people's skills (rules inside): ponytail, grilling, spec-plan, unslop, web-design-guidelines, emil-design-eng, slop-test. `CLAUDE.md` says when each loads |
 | `cloud/setup.sh` | setup script for work cloud environments |
 
 ## Install / update
